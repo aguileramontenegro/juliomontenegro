@@ -1,0 +1,50 @@
+---
+/**
+ * Contenedor de Google Tag Manager.
+ *
+ * Se renderiza en el `<head>` DESPUÉS de `ConsentMode.astro`, para que los
+ * defaults de Consent Mode ya estén en la cola cuando el contenedor se
+ * inicialice. GA4 y Google Ads viven dentro del contenedor y leen esas señales.
+ *
+ * El contenedor solo carga en los hostnames de `analyticsConfig.allowedHosts`.
+ * Dev y local comparten el mismo `PUBLIC_GTM_ID`, así que sin ese gate cada
+ * visita interna contaría como tráfico real en GA4. Se puede forzar con
+ * `?gtm_debug=1` en la URL.
+ *
+ * La comprobación es del lado del cliente a propósito: el build es idéntico
+ * para dev y producción, así que la decisión debe tomarse en runtime.
+ *
+ * El iframe de `<noscript>` se omite a propósito: cargaría el contenedor sin
+ * JavaScript y por lo tanto sin las señales de consentimiento.
+ */
+import { analyticsConfig } from '../data/analytics'
+
+const { gtmId, isConfigured, allowedHosts, debugQueryParam } = analyticsConfig
+
+const gate = {
+  hostnames: [...allowedHosts],
+  debugParam: debugQueryParam,
+}
+---
+
+{isConfigured && <script define:vars={{ gtmId, gate }}>
+  ;(function (w, d, s, l, i, g) {
+    var override = false
+    try {
+      override =
+        new URLSearchParams(w.location.search).get(g.debugParam) === '1'
+    } catch (e) {
+      override = false
+    }
+    if (g.hostnames.indexOf(w.location.hostname) === -1 && !override) return
+
+    w[l] = w[l] || []
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
+    var f = d.getElementsByTagName(s)[0]
+    var j = d.createElement(s)
+    var dl = l !== 'dataLayer' ? '&l=' + l : ''
+    j.async = true
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
+    f.parentNode.insertBefore(j, f)
+  })(window, document, 'script', 'dataLayer', gtmId, gate)
+</script>}

@@ -10,6 +10,8 @@ import pageIds from "../data/pages.json";
 import site from "../data/site.json";
 import lazyBg from "../data/lazy-bg.json";
 import { theme } from "../theme.config";
+import ConsentMode from "../components/ConsentMode.astro";
+import TagManager from "../components/TagManager.astro";
 
 export interface Props {
   /** Route of the page as in the original (used for its page id and its head rules). */
@@ -106,6 +108,8 @@ const localSchema = {
       // Safety net: never leave content hidden if the interaction runtime fails to start.
       setTimeout(function () { document.documentElement.classList.add("w-mod-ix", "w-mod-ix3"); }, 4000);
     </script>
+    <ConsentMode />
+    <TagManager />
     <Fragment set:html={headCss} />
   </head>
   <body class={site.bodyClass || undefined}>
@@ -133,6 +137,22 @@ const localSchema = {
     <script>
       // Paint the page first (the pre-script state), then load the runtime.
       requestAnimationFrame(() => setTimeout(() => import("../scripts/main.ts"), 0));
+    </script>
+    <script is:inline>
+      // Clics en los CTA de WhatsApp -> dataLayer. GTM escucha `whatsapp_click`
+      // y lo envía a GA4 con `cta_location` (header / hero / about).
+      (function () {
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+          if (!a) return;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "whatsapp_click",
+            cta_location: a.getAttribute("data-cta-location") || "unknown",
+            link_url: a.href,
+          });
+        });
+      })();
     </script>
   </body>
 </html>

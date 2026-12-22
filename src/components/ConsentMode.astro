@@ -1,0 +1,124 @@
+---
+/**
+ * Runtime de Consent Mode v2.
+ *
+ * Se renderiza en el `<head>` ANTES del contenedor de Google Tag Manager para
+ * que los defaults de consentimiento existan cuando GTM cargue. Define defaults
+ * por región (todo denegado en el EEE/Reino Unido/Suiza, concedido en el resto),
+ * re-aplica una decisión guardada y expone `window.siteConsent` para el banner y
+ * el enlace del footer.
+ *
+ * Sin Alpine a propósito: debe correr de forma síncrona y temprana, antes de
+ * cualquier script de terceros.
+ */
+import { consentConfig } from '../data/consent'
+
+const config = {
+  version: consentConfig.version,
+  storageKey: consentConfig.storageKey,
+  restrictedRegions: [...consentConfig.restrictedRegions],
+}
+---
+
+<script define:vars={{ config }}>
+  ;(function () {
+    var storageKey = config.storageKey
+    var version = config.version
+
+    window.dataLayer = window.dataLayer || []
+    function gtag() {
+      window.dataLayer.push(arguments)
+    }
+    window.gtag = window.gtag || gtag
+
+    var granted = {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      security_storage: 'granted',
+    }
+    var denied = {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      security_storage: 'granted',
+    }
+
+    // EEE / Reino Unido / Suiza exigen consentimiento previo: empezar denegado.
+    // `region` va dentro del objeto de parámetros (tercer argumento), no como
+    // cuarto argumento: gtag solo acepta ('consent', 'default'|'update', {...}).
+    denied.region = config.restrictedRegions
+    gtag('consent', 'default', denied)
+    // El resto del mundo mantiene tracking completo salvo que el visitante lo rechace.
+    gtag('consent', 'default', granted)
+
+    function read() {
+      try {
+        var raw = localStorage.getItem(storageKey)
+        if (!raw) return null
+        var parsed = JSON.parse(raw)
+        if (!parsed || parsed.version !== version) return null
+        return parsed
+      } catch (e) {
+        return null
+      }
+    }
+
+    function apply(state) {
+      gtag('consent', 'update', {
+        ad_storage: state.marketing ? 'granted' : 'denied',
+        ad_user_data: state.marketing ? 'granted' : 'denied',
+        ad_personalization: state.marketing ? 'granted' : 'denied',
+        analytics_storage: state.analytics ? 'granted' : 'denied',
+      })
+    }
+
+    // Re-aplicar una decisión previa antes de que GTM procese sus tags.
+    var stored = read()
+    if (stored) apply(stored)
+
+    function save(analytics, marketing) {
+      var state = {
+        version: version,
+        timestamp: Date.now(),
+        analytics: !!analytics,
+        marketing: !!marketing,
+      }
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state))
+      } catch (e) {
+        /* storage no disponible: mantener la actualización en memoria */
+      }
+      apply(state)
+      window.dispatchEvent(
+        new CustomEvent('site:consent-change', { detail: state })
+      )
+      return state
+    }
+
+    window.siteConsent = {
+      get: read,
+      has: function (category) {
+        var state = read()
+        return !!(state && state[category])
+      },
+      save: save,
+      acceptAll: function () {
+        return save(true, true)
+      },
+      rejectAll: function () {
+        return save(false, false)
+      },
+      open: function () {
+        window.dispatchEvent(new CustomEvent('site:consent-open'))
+      },
+      onChange: function (callback) {
+        window.addEventListener('site:consent-change', function (event) {
+          callback(event.detail)
+        })
+      },
+    }
+  })()
+</script>
