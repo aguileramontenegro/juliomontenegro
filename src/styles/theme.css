@@ -1,0 +1,72 @@
+/* Additions to the original stylesheet (kept minimal). */
+@media (prefers-reduced-motion: reduce) {
+  html.lenis, html.lenis body { height: auto; }
+}
+/* Video lightbox (replaces Webflow's lightbox runtime). */
+.mono-lightbox { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.9); }
+.mono-lightbox iframe { width: min(90vw, 160vh); aspect-ratio: 16 / 9; border: 0; }
+.mono-lightbox button { position: absolute; top: 16px; right: 20px; font-size: 40px; line-height: 1; color: #fff; background: none; border: 0; cursor: pointer; }
+/* Screen-reader-only text (added next to split text; invisible). */
+.mono-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Lenis (smooth scroll) base rules. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+/* Webflow Ecommerce: the live site hides "Buy Now" (checkout off); same here. */
+.w-commerce-commercebuynowbutton { display: none; }
+
+/* --- Home hero copy (Julio Montenegro): keep the template's 6vw hero-heading,
+       only tighten its leading so the longer H1 still fits the first screen. --- */
+.landing-hero {
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 65%), url("/assets/images/hero.jpeg");
+  background-position: 0 0, 50% 60%;
+  padding-bottom: 48px;
+}
+.landing-line { font-size: 3.25vw; line-height: 1.08; }
+/* Footer (landing copy): hide the whole middle grid (newsletter form + Sitemap/Legal/Social). */
+.landing-footer .footer-grid-second { display: none; }
+
+/* About (landing copy): the three lines under the headline. */
+.landing-about-list {
+  list-style: none; margin: 0 0 32px; padding: 0;
+  font-family: "Instrument Sans", sans-serif;
+  line-height: 1.4; color: #111;
+}
+.landing-about-list li { position: relative; padding-left: 30px; margin-bottom: 12px; font-size: clamp(1.3rem, 2vw, 1.75rem); }
+.landing-about-list li:last-child { margin-bottom: 0; }
+.landing-about-list li::before { content: "—"; position: absolute; left: 0; color: #9a9a9a; }
+.landing-eyebrow {
+  color: rgba(255, 255, 255, 0.75); font-family: "Instrument Sans", sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; margin: 0 0 18px;
+}
+/* Header (landing copy only): brand name + WhatsApp button; hide menu links, cart and burger. */
+.landing-wordmark {
+  color: #fff; font-family: "Instrument Sans", sans-serif;
+  font-size: 20px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap;
+}
+.landing-nav .nav-menu,
+.landing-nav .menu-button,
+.landing-nav .w-commerce-commercecartwrapper { display: none !important; }
+
+/* Landing copy only: full-width text column so each H1 segment stays on one line at 6vw,
+   normal blending for contrast, and the video becomes a card at the lower right. */
+.landing-hero .hero-top-grid { grid-template-columns: 1fr; mix-blend-mode: normal; }
+.landing-sub {
+  color: rgba(255, 255, 255, 0.88); font-family: "Instrument Sans", sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.45;
+  margin: 0 0 34px; max-width: 40rem;
+}
+@media (max-width: 767px) {
+  .landing-wordmark { font-size: 17px; }
+  .landing-nav .button-main { font-size: 13px; padding: 8px 12px; min-width: 0; }
+  .landing-line { font-size: 30px; }
+  .landing-hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.15)), url("/assets/images/hero.jpeg");
+    background-position: 0 0, 50% 60%;
+  }
+}
+@media (max-width: 479px) {
+  .landing-line { font-size: 21px; }
+}

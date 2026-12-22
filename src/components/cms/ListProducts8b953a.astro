@@ -1,0 +1,8 @@
+---
+/** CMS list (products): the original first item is the template for every entry. */
+import type { CollectionEntry } from "astro:content";
+interface Props { items: CollectionEntry<"products">[] }
+const { items } = Astro.props;
+---
+<div class="w-dyn-list"><div class="collection-list w-dyn-items" role="list">{items.map((p, idx) => (<div class="w-dyn-item" role="listitem"><div class="pricing-plan-justify"><div class="pricing-column _15px" id="w-node-_832913e8-e375-3e01-3fc9-9ca32e9dc058-adf5f15f"><div class="pricing-column top" id="w-node-_832913e8-e375-3e01-3fc9-9ca32e9dc059-adf5f15f"><div id="w-node-_832913e8-e375-3e01-3fc9-9ca32e9dc05a-adf5f15f"><h4 class="pricing-text blue">{p.data.title}</h4><p class="hero-subhead dark" id="w-node-_832913e8-e375-3e01-3fc9-9ca32e9dc05d-adf5f15f">{p.data.cardSummary}</p></div><p class="hero-subhead dark second" data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D" id="w-node-_832913e8-e375-3e01-3fc9-9ca32e9dc05f-adf5f15f">{p.data.price}</p><div class="pricing-divider"></div><Fragment set:html={p.data.features} /><div class="pricing-divider"></div><div><div><a class="button w-button" href={`/product/${p.id}/`}>Get started</a></div></div></div></div></div></div>))}</div>{items.length === 0 && (<div class="w-dyn-empty"><div>No items found.</div></div>)}</div>
+

@@ -1,0 +1,11 @@
+{
+ "siteId": "6724ba8a7475f9c3adf5f0e4",
+ "favicon": "/assets/images/ico.jpg",
+ "touchIcon": "/assets/images/phone.jpg",
+ "bodyClass": "",
+ "cms": {
+  "/service/": "services",
+  "/post/": "posts",
+  "/product/": "products"
+ }
+}

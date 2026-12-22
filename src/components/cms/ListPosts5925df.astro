@@ -1,0 +1,12 @@
+---
+/** CMS list (posts): the original first item is the template for every entry. */
+import type { CollectionEntry } from "astro:content";
+interface Props { items: CollectionEntry<"posts">[] }
+const { items } = Astro.props;
+---
+<div class="w-dyn-list"><div class="blog-grid w-dyn-items" role="list">{items.map((p, idx) => (<div class="w-dyn-item" role="listitem"><a class="blog-wrapper w-inline-block" href={`/post/${p.id}/`}><div class="button-icon-main"><div class="buton-icon-svg w-embed"><svg fill="none" height="100%" viewBox="0 0 24 24" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg></div><div class="buton-icon-svg is-absolute w-embed"><svg fill="none" height="100%" viewBox="0 0 24 24" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg></div></div><div class="blog-wrap auto" data-w-id="a8005cd0-d7fd-c41c-1a24-6376627ea385"><img alt="" class="paralax-image" loading="lazy" sizes={p.data.cards?.["d30ad0:paralax-image"]?.sizes} src={p.data.cards?.["d30ad0:paralax-image"]?.src} srcset={p.data.cards?.["d30ad0:paralax-image"]?.srcset}/></div><div class="margin-20px"><div class="data-flex-main"><div class="data-inside-main"><div class="data-image invert"><img alt="" loading="lazy" src="/assets/images/data-light.svg" width="75"/></div><p class="data-text">{p.data.date}</p></div><div class="data-inside-main"><div class="data-image invert"><img alt="" height="150" loading="lazy" src="/assets/images/time-light.svg" style="height:auto" width="150"/></div><p class="data-text">5</p><p class="data-text"> min read</p></div></div></div><div class="margin-15px"><div>{p.data.title}</div></div></a></div>))}</div>{items.length === 0 && (<div class="w-dyn-empty"><div>No items found.</div></div>)}</div>
+

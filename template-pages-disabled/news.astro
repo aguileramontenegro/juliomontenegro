@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import Footer from "@/components/shared/Footer.astro";
+import ListPostsC76620 from "@/components/cms/ListPostsC76620.astro";
+import Navigation from "@/components/shared/Navigation.astro";
+import S01TopContent from "@/components/sections/news/S01TopContent.astro";
+const all_posts = (await getCollection("posts", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = all_posts.slice(0, 4);
+---
+<Layout route="/news" title="News" description="">
+<div class="page-content"><Navigation cls="absolute-element" /><S01TopContent /><section class="section for-inner"><div class="container"><div><div class="main-grid"><div class="small-text" id="w-node-_886d15f5-a644-963f-f207-ec769892265c-adf5f141">News<br/></div><h2 class="main-title-page" id="w-node-_886d15f5-a644-963f-f207-ec769892265f-adf5f141">Latest insights in business</h2></div><div class="margin-100px _60px"><ListPostsC76620 items={list0} /></div></div></div></section><Footer cls="footer" /></div>
+</Layout>

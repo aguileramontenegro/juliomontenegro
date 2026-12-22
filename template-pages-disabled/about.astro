@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Footer from "@/components/shared/Footer.astro";
+import Navigation from "@/components/shared/Navigation.astro";
+import S01TopContent from "@/components/sections/about/S01TopContent.astro";
+import S02SectionDark from "@/components/sections/about/S02SectionDark.astro";
+import S03Section from "@/components/sections/about/S03Section.astro";
+import S04AboutImageSection from "@/components/sections/about/S04AboutImageSection.astro";
+import S05Section100px from "@/components/sections/about/S05Section100px.astro";
+---
+<Layout route="/about" title="About" description="">
+<div class="page-content"><Navigation cls="absolute-element" /><S01TopContent /><section class="section"><div class="container"><div class="w-layout-vflex"><div class="main-grid"><div class="small-text" id="w-node-_91c078d8-84fb-7a7e-ee7e-0c80220bed1b-adf5f15e">About Vanguard</div><h2 class="main-title-page" id="w-node-_91c078d8-84fb-7a7e-ee7e-0c80220bed1d-adf5f15e"><span class="gray-text-color">Vanguard</span><span class="symbol">™</span> is rooted in creativity, integrity, and a passion for excellence. Our strategy blends thoughtful analysis with advanced technology, ensuring that each solution is custom crafted to tackle your specific challenges and achieve meaningful outcomes.</h2></div></div></div></section><S02SectionDark /><S03Section /><S04AboutImageSection /><S05Section100px /><Footer cls="footer" /></div>
+</Layout>

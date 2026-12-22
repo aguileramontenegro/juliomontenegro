@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import ListProducts8b953a from "@/components/cms/ListProducts8b953a.astro";
+import Navigation from "@/components/shared/Navigation.astro";
+import S01TopContent from "@/components/sections/packages/S01TopContent.astro";
+import S02Footer from "@/components/sections/packages/S02Footer.astro";
+const all_products = (await getCollection("products", (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const list0 = all_products.slice(0, 4);
+---
+<Layout route="/packages" title="Packages" description="">
+<div class="page-content"><Navigation cls="absolute-element" /><S01TopContent /><section class="section for-inner"><div class="container"><ListProducts8b953a items={list0} /></div></section><S02Footer /></div>
+</Layout>
