@@ -1,0 +1,19 @@
+# Julio Montenegro
+
+> Consultor de sistemas y operación en Mexicali. Si las fallas terminan en tu escritorio, ordeno servidores, telefonía VoIP, CRM y proveedores para clínicas y grupos médicos con equipos reducidos, sin otro sueldo fijo.
+
+## Sitio
+
+- [Julio Montenegro en Mexicali](https://juliomontenegro.dev/): página principal y única del sitio. Plantea el problema («¿Cuándo algo falla o se atora en tu operación, el problema termina en tu escritorio?») y presenta a Julio Montenegro: revisa qué falla y dónde se estanca la operación, ordena el seguimiento comercial y las prioridades del equipo, y mantiene el control técnico con revisión continua de respaldos.
+
+## Servicios
+
+- Servidores
+- Telefonía VoIP
+- CRM
+- Coordinación de proveedores
+- Seguridad y revisión de respaldos
+
+## Contacto
+
+- [Escríbeme por WhatsApp](https://wa.me/526862101600): mensaje directo de WhatsApp para agendar una llamada o reunión y contar qué está fallando o se está estancando en la operación.
