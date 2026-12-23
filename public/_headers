@@ -1,0 +1,7 @@
+# Cloudflare Pages: los archivos de /_astro/ llevan hash en el nombre, así que
+# pueden cachearse para siempre (el origen hoy responde max-age=14400).
+# Si el deploy no es Pages, este archivo se ignora y la regla equivalente debe
+# crearse en el panel de Cloudflare (Cache Rules) junto con el caché de HTML.
+# Ver scripts/purge-landing-css.mjs para el detalle del plan de performance.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

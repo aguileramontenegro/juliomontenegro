@@ -36,7 +36,7 @@ export const theme: ThemeConfig = {
   lenis: { lerp: 0.1, wheelMultiplier: 1 },
   buyUrl: "",
   whatsappNumber: "526862101600",
-  whatsappMessage: "Hola Julio, vi tu sitio y quiero revisar la operación de sistemas en Mexicali. ¿Por dónde empezamos?",
+  whatsappMessage: "Hola Julio, vi tu sitio y quiero agendar una llamada para contarte qué está fallando o se está estancando en mi operación y saber si puedes ayudar. ¿Qué días y horarios tienes?",
 };
 
 /** Main WhatsApp link (every CTA points here): wa.me/<number>?text=<pre-filled message>. */

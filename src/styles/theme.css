@@ -19,11 +19,16 @@ html.lenis, html.lenis body { height: auto; }
 /* --- Home hero copy (Julio Montenegro): keep the template's 6vw hero-heading,
        only tighten its leading so the longer H1 still fits the first screen. --- */
 .landing-hero {
-  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 65%), url("/assets/images/hero.jpeg");
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 65%), url("/assets/images/hero.webp");
   background-position: 0 0, 50% 60%;
   padding-bottom: 48px;
 }
 .landing-line { font-size: 3.25vw; line-height: 1.08; }
+/* Headline segments are flex items (template gap 20px/10px): at that size the
+   gap between "falla" and "o" read as a double space. The heading font is
+   3.25vw and its space advance is ~0.19em, hence 0.62vw (= 3.25vw x 0.19)
+   for a gap identical to the spaces inside each segment. */
+.landing-hero .hero-text-animation { column-gap: 0.62vw; }
 /* Footer (landing copy): hide the whole middle grid (newsletter form + Sitemap/Legal/Social). */
 .landing-footer .footer-grid-second { display: none; }
 
@@ -58,15 +63,30 @@ html.lenis, html.lenis body { height: auto; }
   font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.45;
   margin: 0 0 34px; max-width: 40rem;
 }
+/* Fluid headline below desktop: 3.25vw only reaches the 34px cap at ~1046px,
+   so this plateau avoids the old drop at 768px (30px -> 25px) and the
+   collapse at <=479px (21px, the same size as the subhead minimum). */
+@media (max-width: 1046px) {
+  .landing-line { font-size: clamp(27px, 8vw, 34px); }
+}
+/* Clearance from the CTA to .office-bottom (absolute, 25px from the bottom):
+   at <=991px the hero height is auto, so padding-bottom is the only gap there. */
+@media (max-width: 991px) {
+  .landing-hero { padding-bottom: 88px; }
+}
 @media (max-width: 767px) {
   .landing-wordmark { font-size: 17px; }
   .landing-nav .button-main { font-size: 13px; padding: 8px 12px; min-width: 0; }
-  .landing-line { font-size: 30px; }
+  /* Smaller subhead on mobile restores headline/subhead hierarchy (~1.6:1). */
+  .landing-sub { font-size: clamp(17px, 4.6vw, 19px); margin-bottom: 24px; }
+  /* Recover the vertical space the larger headline takes so the CTA stays up. */
+  .landing-hero .margin-50px:not(._25px) { margin-top: 28px; }
   .landing-hero {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.15)), url("/assets/images/hero.jpeg");
+    padding-top: 108px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.15)), url("/assets/images/hero-m800.webp");
     background-position: 0 0, 50% 60%;
   }
 }
 @media (max-width: 479px) {
-  .landing-line { font-size: 21px; }
+  .landing-eyebrow { font-size: 12px; margin-bottom: 14px; }
 }

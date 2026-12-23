@@ -64,7 +64,9 @@ import("../data/lazy-bg.json").then(({ default: lb }) => {
 /* ---------- Lottie (data-animation-type="lottie") ----------
  * (2026-11-14) Each icon first shows its own first frame as static SVG (src/data/lottie-f0.json, captured from the
  * player itself, so it is pixel-identical); the player (~170 KB) loads on the first interaction or 3.5 s after load,
- * so it never blocks the first screen. A state asked for before the player is ready is applied when it is. */
+ * so it never blocks the first screen. A state asked for before the player is ready is applied when it is.
+ * Scenes on screen-size-hidden elements (e.g. the landing's burger-menu icon) never load the player at all:
+ * loadLottie re-checks visibility on every trigger and only animates the elements actually shown. */
 import lottieF0 from "../data/lottie-f0.json";
 const lottieEls = document.querySelectorAll<HTMLElement>('[data-animation-type="lottie"]');
 if (lottieEls.length) {
@@ -73,11 +75,14 @@ if (lottieEls.length) {
     if (f0 && !el.firstElementChild) el.innerHTML = f0;
   });
   let started = false;
+  const isShown = (el: HTMLElement) => el.getClientRects().length > 0 && (!el.checkVisibility || el.checkVisibility());
   const loadLottie = () => {
     if (started) return;
+    const visible = [...lottieEls].filter(isShown);
+    if (!visible.length) return;
     started = true;
     import("lottie-web/build/player/lottie_light").then(({ default: lottie }) => {
-      lottieEls.forEach((el) => {
+      visible.forEach((el) => {
         el.innerHTML = "";
         const anim = lottie.loadAnimation({
           container: el,
@@ -96,8 +101,8 @@ if (lottieEls.length) {
       });
     });
   };
-  ["pointerdown", "pointermove", "touchstart", "keydown", "scroll"].forEach((ty) => addEventListener(ty, loadLottie, { once: true, passive: true }));
-  const allStill = [...lottieEls].every((el) => el.dataset.autoplay !== "1" && (lottieF0 as Record<string, string>)[el.dataset.src || ""]);
+  ["pointerdown", "touchstart", "keydown", "scroll"].forEach((ty) => addEventListener(ty, loadLottie, { once: true, passive: true }));
+  const allStill = [...lottieEls].filter(isShown).every((el) => el.dataset.autoplay !== "1" && (lottieF0 as Record<string, string>)[el.dataset.src || ""]);
   afterFirstPaint(loadLottie, allStill ? 3500 : 0);
 }
 

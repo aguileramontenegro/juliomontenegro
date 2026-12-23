@@ -5,6 +5,6 @@ import NavigationLanding from "@/components/shared/NavigationLanding.astro";
 import S01TopContentLanding from "@/components/sections/home/S01TopContentLanding.astro";
 import S02SectionLanding from "@/components/sections/home/S02SectionLanding.astro";
 ---
-<Layout route="/" title="" description="" preloadImages={["/assets/images/hero.jpeg"]}>
+<Layout route="/" title="" description="" preloadImages={[{ href: "/assets/images/hero.webp", small: "/assets/images/hero-m800.webp" }]}>
 <div class="page-content"><NavigationLanding cls="absolute-element landing-nav" /><S01TopContentLanding /><S02SectionLanding /><FooterLanding cls="footer landing-footer" /></div>
 </Layout>
