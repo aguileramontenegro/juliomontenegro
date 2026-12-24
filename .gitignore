@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .env
+# Local agent skills (installed by tooling, not part of the site)
+.agents/
+skills-lock.json
